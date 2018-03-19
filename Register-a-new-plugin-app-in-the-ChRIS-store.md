@@ -1,4 +1,4 @@
-# Register a plugin to the ChRIS store
+# Register a plugin in the ChRIS store
 
 ## First save the plugin representation json file by running the plugin app with the `--savejson` flag
 For instance:
