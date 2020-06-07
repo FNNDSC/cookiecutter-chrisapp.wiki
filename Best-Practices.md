@@ -4,7 +4,7 @@ Virtual environments enable you to have different versions of the same package i
 
 You need to specify a location for your environment (where packages are installed to). For example, `~/chrisenv`
 
-There are three popular solutions:
+There are three popular solutions, just pick one and stick with it:
 
 - [venv](#venv)
 - [virtualenv](#virtualenv)
