@@ -20,10 +20,11 @@ Docker objects (images, containers, volumes, networks...) are identified by a ha
 
 ### Vocabulary
 
-- image: runnable filesystem containing software
-- container: running image
-- tag: human-readable name for image
-- volume: shared folder between host and container
+- **image**: runnable filesystem containing software
+- **container**: running image
+- **tag**: human-readable name for image
+- **volume**: shared folder between host and container
+- **Docker Hub**: an online repository to share docker images
 
 ## Tutorial
 
@@ -106,10 +107,27 @@ more Dockerfile
 docker build -t my_image .
 # 5. run container
 docker run --rm my_image
-# 6. remove image
-docker rmi my_image 
 ```
 
+
+#### Push to DockerHub
+
+Create a DockerHub account: https://hub.docker.com/signup
+
+```bash
+docker tag my_image <username>/pl-simplefsapp:tutorial
+docker login
+docker push <username>/pl-simplefsapp:tutorial
+```
+
+#### Remove Image
+
+An image is only removed from disk after all tags referencing the image are deleted.
+
+```bash
+docker rmi my_image
+docker rmi <username>/pl-simplefsapp:tutorial
+```
 
 ## Resources
 
