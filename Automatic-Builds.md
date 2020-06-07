@@ -1,6 +1,4 @@
-Autobuild after every push on Dockerhub.
-
-TODO
+See [Beginner's Guide#Build on DockerHub](https://github.com/FNNDSC/cookiecutter-chrisapp/wiki/Beginner's-Guide#build-on-dockerhub).
 
 # Advanced
 
@@ -15,5 +13,4 @@ Automation servers provide CI:
 
 Most FNNDSC CI are hosted on [Travis](https://travis-ci.org/github/FNNDSC).
 
-You can find an example on how to use Travis and Docker [buildx](https://docs.docker.com/buildx/working-with-buildx/) here:
-https://github.com/FNNDSC/ubuntu-python3/blob/master/.travis.yml
+You can find an example on how to use Travis and Docker [buildx](https://docs.docker.com/buildx/working-with-buildx/) here: [fnndsc/ubuntu-python3/.travis.yml](https://github.com/FNNDSC/ubuntu-python3/blob/master/.travis.yml)
