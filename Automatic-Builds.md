@@ -14,3 +14,6 @@ Automation servers provide CI:
 - [Github Actions](https://github.com/features/actions) (new)
 
 Most FNNDSC CI are hosted on [Travis](https://travis-ci.org/github/FNNDSC).
+
+You can find an example on how to use Travis and Docker [buildx](https://docs.docker.com/buildx/working-with-buildx/) here:
+https://github.com/FNNDSC/ubuntu-python3/blob/master/.travis.yml
