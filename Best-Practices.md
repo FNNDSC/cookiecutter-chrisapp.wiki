@@ -82,6 +82,12 @@ anaconda mailing list. A working set of commands is [noted here](https://github.
 When the virtualenvironment's `realpath` is unusually long, it will not work.
 E.g. the FNNDSC LDAP mount point causes the shebang to be `#!/net/rc-fs-nfs/ifs/data/NoSync/FNNDSC-NR/neuro/labs/grantlab/users/my.name/my.virtualenvironment/bin/python`.
 
+The error will be:
+
+```
+-bash: /net/rc-fs-nfs/ifs/data/NoSync/FNNDSC-NR/neuro/labs/grantlab/users/.../bin/python: bad interpreter: No such file or directory
+```
+
 https://stackoverflow.com/questions/10813538/shebang-line-limit-in-bash-and-linux-kernel
 
 #### Fix
