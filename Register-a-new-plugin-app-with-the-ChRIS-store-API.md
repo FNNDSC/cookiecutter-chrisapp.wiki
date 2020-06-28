@@ -27,13 +27,13 @@ $> cd ChRIS_store
 $> ./make.sh up
 ```
 
-Check that all the services are up:
+Open another terminal and check that all the services are up:
 
 ``` bash
 $> docker-compose -f docker-compose_dev.yml ps
 ```
 
-### Open another terminal and install [httpie client](https://github.com/jakubroztocil/httpie) if not already installed
+### Install [httpie client](https://github.com/jakubroztocil/httpie) if not already installed
 
 ``` bash
 $> pip install httpie
