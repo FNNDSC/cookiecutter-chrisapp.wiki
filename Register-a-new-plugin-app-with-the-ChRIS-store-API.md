@@ -11,5 +11,5 @@ docker run --rm -v /tmp/json:/json fnndsc/pl-simplefsapp simplefsapp.py --savejs
 For instance, using the [httpie client](https://github.com/jakubroztocil/httpie) and assuming that the ChRIS store service is running at `localhost:8010` and that your store account is `cubeadmin:cubeadmin1234` the plugin representation json file should be uploaded to the ChRIS Store as part of the POST request:
 
 ```bash
-http -a cubeadmin:cubeadmin1234 -f POST http://localhost:8010/api/v1/ dock_image=fnndsc/pl-simplefsapp descriptor_file@/tmp/json/SimpleFSApp.json public_repo=https://github.com/FNNDSC/pl-simplefsapp name=simplefsapp
+http -a cubeadmin:cubeadmin1234 -f POST http://localhost:8010/api/v1/plugins/ dock_image=fnndsc/pl-simplefsapp descriptor_file@/tmp/json/SimpleFSApp.json public_repo=https://github.com/FNNDSC/pl-simplefsapp name=pl-simplefsapp
 ```
