@@ -1,6 +1,6 @@
 # Local Docker Build
 
-You should first try running your app locally.
+You should first try building your app locally.
 
 ```bash
 docker build -t my_plugin .
