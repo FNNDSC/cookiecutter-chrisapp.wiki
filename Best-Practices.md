@@ -112,3 +112,20 @@ Python code style and lint
 - pylint
 - flake8
 - isort
+
+# Dependencies
+
+Python dependencies can be added to ``setup.py``.
+After a successful build, track which dependencies you have installed by
+generating the `requirements.txt` file.
+
+```bash
+docker run --rm local/{{ cookiecutter.app_repo_name }} -m pip freeze > requirements.txt
+```
+
+For the sake of reproducible builds, be sure that ``requirements.txt``
+is up to date before you publish your code.
+
+```bash
+git add requirements.txt && git commit -m "Bump requirements.txt" && git push
+```
