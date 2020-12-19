@@ -1,17 +1,3 @@
-# Local Docker Build
-
-You should first try building your app locally.
-
-```bash
-docker build -t my_plugin .
-```
-
-Next, you should be able to follow the instructions in [README.rst](https://github.com/FNNDSC/cookiecutter-chrisapp/blob/master/%7B%7Bcookiecutter.app_repo_name%7D%7D/README.rst#using-docker-run) to run a container. Something like
-
-```
-docker run --rm -v $PWD/in:/incoming -v $PWD/out:/outgoing my_plugin <app_name>.py /incoming /outgoing
-```
-
 # Upload a Folder to Github
 
 First, create a GitHub account on https://github.com/ if you don't already have one.
@@ -57,7 +43,7 @@ Create a new repository with automated build on your Docker Hub account (https:/
 
 First, create a Docker Hub account on https://hub.docker.com/ if you don't already have one.
 
-Once you log in, click the **Create Repository +**  button. At the top of the page, enter a name for the dockerhub repository—this name can be anything of course. We recommend using the same as the Github repo. Then, click on the Github icon towards the bottom (it also should say "Connected" under the icon). For the Github organization choose, for example, FNNDSC, and then within that organization select the repository created above.
+Once you log in, click the **Create Repository +**  button. At the top of the page, enter a name for the dockerhub repository: use the same as the Github repo. Then, click on the Github icon towards the bottom (it also should say "Connected" under the icon). For the Github organization choose, for example, FNNDSC, and then within that organization select the repository created above.
    
 > A default build rule will be provided which should be left intact. **In addition to the default rule, it is extremely important that you tag your automatically built docker image with an appropriate version number based on your Github tags**. Please create an additional new build rule by clicking the BUILD RULES +  button. A good rule good be **Source type:** `Tag`, **Source:** `/^[0-9.]+$/` and **Docker Tag:** `version-{sourceref}`.
 
