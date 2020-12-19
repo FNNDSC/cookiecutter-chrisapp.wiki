@@ -38,7 +38,7 @@ Run conditions are all specified before the start of execution,
 either via command line arguments, an HTTP request to the backend,
 or by selecting options in the *ChRIS web user interface*.
 
-image::img/chris_ui_plugin_options.png[Screenshot of ChRIS_ui plugin arguments]
+image::https://raw.githubusercontent.com/FNNDSC/CHRIS_docs/master/store/plugin_development/img/chris_ui_plugin_options.png[Screenshot of ChRIS_ui plugin arguments]
 
 == Plugin Definition
 
