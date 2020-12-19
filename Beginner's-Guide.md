@@ -39,15 +39,24 @@ git push origin master
 
 # Build on DockerHub
 
-Create a new repository with automated build on your Docker Hub account (https://hub.docker.com).
+Create a new repository with automated build.
 
 First, create a Docker Hub account on https://hub.docker.com/ if you don't already have one.
 
-Once you log in, click the **Create Repository +**  button. At the top of the page, enter a name for the dockerhub repository: use the same as the Github repo. Then, click on the Github icon towards the bottom (it also should say "Connected" under the icon). For the Github organization choose, for example, FNNDSC, and then within that organization select the repository created above.
-   
-> A default build rule will be provided which should be left intact. **In addition to the default rule, it is extremely important that you tag your automatically built docker image with an appropriate version number based on your Github tags**. Please create an additional new build rule by clicking the BUILD RULES +  button. A good rule good be **Source type:** `Tag`, **Source:** `/^[0-9.]+$/` and **Docker Tag:** `version-{sourceref}`.
+Once you log in, click the **Create Repository +**  button.
 
-Click **Create && Build** button to finish the setup and trigger the automated build.
+!["Create Repository +" button](https://user-images.githubusercontent.com/20404439/102689262-b8873500-41ca-11eb-8d38-2770df4c7afa.png)
 
-For more information on Automated Builds, please visit https://docs.docker.com/docker-hub/builds/.
+Use the same as the Github repo. Then, click on the Github icon towards the bottom (it also should say "Connected" under the icon) and select your Github repository.
+
+Keep the default rule which builds `master` branch as `:latest`.
+Add a second rule which targets tags. It should look like the "Match versions" example: Source Type=Tag, Source=`/^[0-9.]+$/`. Docker Tag={sourceref}.
+
+In this example, a Dockerhub autobuild is triggered for `fnndsc/pl-surfaces-fetus:1.0.2` when a git tag `1.0.2` is pushed to the Github repository https://github.com/FNNDSC/pl-surfaces-fetus
+
+![image](https://user-images.githubusercontent.com/20404439/102689507-a8705500-41cc-11eb-9f4e-be496b8d04e1.png)
+
+For more information on Automated Builds, please visit
+https://docs.docker.com/docker-hub/builds/#configure-automated-build-settings
+
 
