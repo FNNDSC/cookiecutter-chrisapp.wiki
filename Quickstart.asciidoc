@@ -1,0 +1,91 @@
+:sectnums:
+== Prerequisites
+
+First install https://wiki.python.org/moin/BeginnersGuide/Download[Python],
+then https://github.com/cookiecutter/cookiecutter[`cookiecutter`].
+
+[source,shell]
+----
+pip install -U cookiecutter
+----
+
+Install https://docs.docker.com/get-docker/[Docker].
+
+To share your app publicly you'll need an account on
+
+- https://github.com (for your app's code)
+- https://hub.docker.com/ (for your app's executable)
+- https://chrisstore.co/ (for your app's details/_meta_)
+
+== Set up
+
+Generate the starter code:
+
+[source,shell]
+----
+cookiecutter https://github.com/FNNDSC/cookiecutter-chrisapp.git
+----
+
+For `app_type` choose *"ds"* (learn what this means in our
+link:About-Plugins[documentation])
+
+== Creating a repository
+
+Create a new _public_ repository on https://github.com.
+
+CAUTION: don't initialize the repo with a `README`, a _license_, or a `.gitignore` file.
+
+image::img/github_new_repo.png[Screenshot of Github]
+
+== Upload your code
+
+Follow Github's instructions to add your files to _git_. For example, given a repo name `pl-projectapp` It should look like
+
+[source,shell]
+----
+cd pl-projectapp
+git init
+git add -A
+git commit -m "First commit"
+git remote add origin https://github.com/FNNDSC/pl-projectapp.git
+git push origin master
+
+git tag 1.0.0
+git push --tags
+----
+
+== Build container images
+
+In this example, replace `fnndsc` with whichever Dockerhub organization
+you are a member of.
+
+[source,shell]
+----
+docker build -t fnndsc/pl-projectapp:1.0.0 .
+docker push fnndsc/pl-projectapp:1.0.0
+----
+
+Automate this step:
+https://github.com/FNNDSC/cookiecutter-chrisapp/wiki/Automatic-Builds#dockerhub
+
+== Register your plugin
+
+Produce a link:About-Plugins#plugin-definition[_representation_ (in JSON)]
+of your app's details/_"meta."_
+In the example below, replace "projectapp" with the name of your app.
+
+[source,shell]
+----
+docker run --rm fnndsc/pl-projectapp:1.0.0 projectapp --json > Projectapp.json
+----
+
+The new file `Projectapp.json` is ready to be uploaded to
+https://chrisstore.co/create
+
+:sectnums!:
+== Next Steps
+
+Congratulations! Your app is now on chrisstore.co.
+
+Continue on to our link:Developer%27s-Guide[developer's guide]
+to learn about advanced tips and tricks.
