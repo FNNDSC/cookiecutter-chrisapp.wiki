@@ -1,6 +1,35 @@
-== Resources
+== Local Development
 
-* link:Best-Practices[Best Practices]
+You only need to https://github.com/FNNDSC/cookiecutter-chrisapp/wiki/Quickstart#5-build-container-images[build]
+fresh container images when dependencies are changed. Otherwise, _python_ source code can be mounted inside
+containers for "live reload" in a local development environment.
 
-== Development with Docker
+[source,bash]
+----
+docker run --rm -v $PWD/appname:/usr/local/lib/python3.8/dist-packages/appname:ro fnndsc/pl-appname:latest appname /incoming /outgoing
+----
 
+It may be useful to start a container as an interactive shell instead of running the app:
+
+[source,bash]
+----
+docker run --rm -v $PWD/appname:/usr/local/lib/python3.8/dist-packages/appname:ro --entrypoint /bin/bash -it fnndsc/pl-appname:latest
+----
+
+=== Python Without Docker
+
+IMPORTANT: without containerization, reproducibility is not guaranteed! There are no advantages whatsoever to this workflow.
+
+Your on-the-metal environment must in some way mimic what's in 
+https://github.com/FNNDSC/cookiecutter-chrisapp/blob/master/%7B%7Bcookiecutter.app_repo_name%7D%7D/Dockerfile[`Dockerfile`].
+Essentially, you'll need to `pip install` your app.
+
+It is recommended to use
+https://github.com/FNNDSC/cookiecutter-chrisapp/wiki/Best-Practices#venv[venv].
+
+[source,bash]
+----
+python -m venv venv && source venv/bin/activate  # optional
+pip install -e .
+appname --man
+----
