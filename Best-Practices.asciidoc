@@ -103,12 +103,19 @@ Replace the shebang with `#!/usr/bin/env python`.
 sed -i '1 s/\/.*\//\/usr\/bin\/env /' file_to_patch.py
 ```
 
-== Version Numbers
+== Versioning
 
 https://semver.org/
 
 - Specify dependency versions in `requirements.txt`
 - Specify version tag in `FROM` line of `Dockerfile`
+
+=== Release Checklist
+
+1. Do local test runs. See the link:Developer%27s-Guide#development-with-docker[Developer's Guide]
+2. Make sure dependency versions in `requirements.txt` and `Dockerfile` are correct See below <<Dependencies>>
+3. Bump the version number in `setup.py`
+4. Upload to chrisstore.co
 
 == Style
 
