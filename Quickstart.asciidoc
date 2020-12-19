@@ -35,7 +35,7 @@ Create a new _public_ repository on https://github.com.
 
 CAUTION: don't initialize the repo with a `README`, a _license_, or a `.gitignore` file.
 
-image::img/github_new_repo.png[Screenshot of Github]
+image::https://raw.githubusercontent.com/FNNDSC/CHRIS_docs/master/store/plugin_development/img/github_new_repo.png[Screenshot of Github]
 
 == Upload your code
 
