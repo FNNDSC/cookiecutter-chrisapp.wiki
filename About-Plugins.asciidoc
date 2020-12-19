@@ -1,0 +1,119 @@
+= What is a ChRIS Plugin?
+
+The term _"ChRIS app"_ and _"ChRIS plugin"_ are used interchangably.
+_ChRIS plugins_ are data processing modules.
+In most cases it would simply process data from an input directory
+and save results to an output directory.
+
+----
+      data        ┌───────────────────┐       results
+    /incoming ───►│ ChRIS 'DS' plugin ├───► /outgoing
+                  └───────────────────┘
+----
+
+Ordinary "input -> output" type plugins are known as _data synthesis_ or *"DS"* plugins. 
+The other kind of plugin is _feed synthesis_ or *"FS"*, which spawn data
+without existing input. _FS_ plugins are typically used to fetch data from other
+services such as a PACS database.
+
+----
+    ┌───────────────────┐
+    │ ChRIS 'FS' plugin ├───► /outgoing
+    └───────────────────┘
+----
+
+The first plugin of a pipeline would always be a single *FS* plugin followed by a chain
+(a https://en.wikipedia.org/wiki/Directed_acyclic_graph[DAG])
+of *DS* plugins. Subsequent *DS* plugins process data produced by their ancestor.
+
+----
+  ┌──────────────┐  ┌─►/outputdir    ┌─────────────┐  ┌─►/outputdir    ┌─────────────┐  ┌─►/outputdir     
+  │  'FS' plugin ├──┘      |     ┌──►│ 'DS' plugin1├──┘      |     ┌──►│ 'DS' plugin2├──┘
+  └──────────────┘     /inputdir─┘   └─────────────┘     /inputdir─┘   └─────────────┘       
+----
+
+These programs are run in remote environments -- hence they are
+non-interactive and *do not have graphical user interfaces.*
+Run conditions are all specified before the start of execution,
+either via command line arguments, an HTTP request to the backend,
+or by selecting options in the *ChRIS web user interface*.
+
+image::img/chris_ui_plugin_options.png[Screenshot of ChRIS_ui plugin arguments]
+
+== Plugin Definition
+
+Anything can be a plugin! It must cohere to this standard command-line interface,
+or provide a wrapper script which coerces arguments to match this pattern.
+
+[source,bash]
+----
+# 'DS' plugin
+app [OPTIONS...] /inputdir /outputdir
+# 'FS' plugin
+app [OPTIONS...] /outputdir
+----
+
+Plugins are described to the backend by a JSON schema.
+
+[source,json]
+----
+{
+  "type": "ds",
+  "parameters": [
+    {
+      "name": "age",
+      "type": "float",
+      "optional": false,
+      "flag": "--age",
+      "short_flag": "-a",
+      "action": "store",
+      "help": "gestational age estimate in weeks",
+      "default": null,
+      "ui_exposed": true
+    },
+    {
+      "name": "side",
+      "type": "str",
+      "optional": true,
+      "flag": "--side",
+      "short_flag": "-s",
+      "action": "store",
+      "help": "brain hemisphere [left, right]",
+      "default": "left",
+      "ui_exposed": true
+    }
+  ],
+  "icon": "https://raw.githubusercontent.com/FNNDSC/pl-dne/master/icon.png",
+  "authors": "Jennings Zhang <Jennings.Zhang@childrens.harvard.edu>",
+  "title": "Surface extraction",
+  "category": "MRI",
+  "description": "Extract surfaces (.obj) from pre-segmented fetal brain MRI volume (.mnc) using marching-cubes and surface_fit",
+  "documentation": "https://github.com/FNNDSC/pl-dne/wiki",
+  "license": "Opensource (MIT)",
+  "version": "1.0",
+  "selfpath": "/usr/local/bin",
+  "selfexec": "extract_surface",
+  "execshell": "python3",
+  "max_number_of_workers": 1,
+  "min_number_of_workers": 1,
+  "max_memory_limit": "",
+  "min_memory_limit": "",
+  "max_cpu_limit": "",
+  "min_cpu_limit": "",
+  "max_gpu_limit": 0,
+  "min_gpu_limit": 0
+}
+----
+
+Internally, the description of a plugin (its authors, license, parameters,
+resource limits) is termed as _"plugin meta."_
+
+A _plugin representation JSON_ can be automatically generated for Python
+scripts using an `argparse`-like definition by extending the
+https://github.com/fnndsc/chrisapp[`ChrisApp` superclass].
+
+[TIP]
+====
+Ready to get started?
+Head over to our link:quickstart.adoc[quickstart guide for Python ChRIS apps].
+====
