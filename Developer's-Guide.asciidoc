@@ -6,9 +6,9 @@ containers for "live reload" in a local development environment.
 
 [source,bash]
 ----
-docker run --rm -u $(id -u) \
-          -v $PWD/appname:/usr/local/lib/python3.8/dist-packages/appname:ro \
-          fnndsc/pl-appname:latest appname /incoming /outgoing
+docker run --rm -u $(id -u)                                                  \
+           -v $PWD/appname:/usr/local/lib/python3.8/dist-packages/appname:ro \
+           fnndsc/pl-appname:latest appname /incoming /outgoing
 ----
 
 * `:ro` mounts the volume as "read-only," files cannot be changed from within the container
@@ -18,7 +18,10 @@ It may be useful to start a container as an interactive shell instead of running
 
 [source,bash]
 ----
-docker run --rm -v $PWD/appname:/usr/local/lib/python3.8/dist-packages/appname:ro --entrypoint /bin/bash -it fnndsc/pl-appname:latest
+docker run --rm                                                                \ 
+           -v $PWD/appname:/usr/local/lib/python3.8/dist-packages/appname:ro   \
+           --entrypoint /bin/bash -it                                          \
+           fnndsc/pl-appname:latest
 ----
 
 === Python Without Docker
