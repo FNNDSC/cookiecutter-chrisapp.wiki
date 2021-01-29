@@ -1,4 +1,4 @@
-# Dockerhub
+Dockerhub can automatically build container images of your Github repositories on push. However, this is not the preferred solution because only x86_64 builds are supported.
 
 Create a new repository with automated build.
 
