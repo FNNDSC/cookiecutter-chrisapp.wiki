@@ -6,6 +6,7 @@
 
 Each time you push to Github, container images should be rebuilt and pushed to Dockerhub.
 
+- platform support should include x86_64 and PowerPC
 - `master` branch will be built as `:latest`
 - tags and releases will be built as `:<tag>`
 
