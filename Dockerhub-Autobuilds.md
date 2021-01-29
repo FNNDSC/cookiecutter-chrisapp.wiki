@@ -2,7 +2,7 @@ Dockerhub can automatically build container images of your Github repositories o
 
 Recommended solution is to use Github Actions: https://github.com/FNNDSC/cookiecutter-chrisapp/wiki/Automatic-Builds
 
-Create a new repository with automated build.
+# Instructions
 
 First, create a Docker Hub account on https://hub.docker.com/ if you don't already have one.
 
