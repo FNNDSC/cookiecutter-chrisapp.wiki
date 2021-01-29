@@ -1,4 +1,4 @@
-Dockerhub can automatically build container images of your Github repositories on push. However, this is not the preferred solution because only x86_64 builds are supported.
+Dockerhub can automatically build container images of your Github repositories on push. However, this is not the preferred solution because only x86_64 builds are supported, and neither is a dark theme.
 
 Recommended solution is to use Github Actions: https://github.com/FNNDSC/cookiecutter-chrisapp/wiki/Automatic-Builds
 
