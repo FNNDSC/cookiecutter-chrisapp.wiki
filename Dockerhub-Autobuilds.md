@@ -1,5 +1,7 @@
 Dockerhub can automatically build container images of your Github repositories on push. However, this is not the preferred solution because only x86_64 builds are supported.
 
+Recommended solution is to use Github Actions: https://github.com/FNNDSC/cookiecutter-chrisapp/wiki/Automatic-Builds
+
 Create a new repository with automated build.
 
 First, create a Docker Hub account on https://hub.docker.com/ if you don't already have one.
