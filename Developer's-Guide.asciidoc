@@ -7,7 +7,7 @@ For local development and debugging, you only need to https://github.com/FNNDSC/
 [source,bash]
 ----
 docker run --rm -ti -u $(id -u)                                              \
-           -v $PWD/appname:/usr/local/lib/python3.8/dist-packages/appname:ro \
+           -v $PWD/appname:/usr/local/lib/python3.9/site-packages/appname:ro \
            fnndsc/pl-appname:latest appname [<cliflags>] /incoming /outgoing
 ----
 
