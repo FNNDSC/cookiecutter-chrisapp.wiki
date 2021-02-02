@@ -1,4 +1,4 @@
-=== What is `app_name` and `app_python_class_name`?
+=== What are `app_name` and `app_python_class_name`?
 
 Aren't they pretty much the same as `app_repo_name`? Kinda.
 
