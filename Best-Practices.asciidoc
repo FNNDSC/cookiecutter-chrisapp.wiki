@@ -115,7 +115,6 @@ https://semver.org/
 1. Do local test runs. See the link:Developer%27s-Guide#local-development[Developer's Guide]
 2. Make sure dependency versions in `requirements.txt` and `Dockerfile` are correct See below <<Dependencies>>
 3. Bump the version number in `setup.py`
-4. Upload to chrisstore.co
 
 == Style
 
