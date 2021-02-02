@@ -28,7 +28,9 @@ Each time you push to Github, container images should be rebuilt and pushed to D
 
 During cookiecutter creation, answer "yes" (`1`) to `publish_from_github_actions`?
 
-Your Github repository settings should define the following secrets:
+
+Your Github repository settings should define the following secrets. For help, see
+https://docs.github.com/en/actions/reference/encrypted-secrets
 
 name | value
 -----|-------
