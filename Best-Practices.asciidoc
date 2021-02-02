@@ -105,16 +105,83 @@ sed -i '1 s/\/.*\//\/usr\/bin\/env /' file_to_patch.py
 
 == Versioning
 
-https://semver.org/
+https://github.com/FNNDSC/cookiecutter-chrisapp/wiki/CookieCutter-Questions#what-is-app_version[What is an app version?]
 
-- Specify dependency versions in `requirements.txt`
-- Specify version tag in `FROM` line of `Dockerfile`
+Please use https://semver.org/[semantic versioning].
 
-=== Release Checklist
+=== Version Pinning
+
+Ensure that builds are *reproducible* by "freezing" the versions of other software which your ChRIS plugin depends on.
+
+==== Python Dependencies
+
+After a successful build, track which dependencies you have installed by
+generating the `requirements.txt` file.
+
+[source,bash]
+----
+docker run --rm local/{{ cookiecutter.app_repo_name }} -m pip freeze > requirements.txt
+git add requirements.txt && git commit -m "Bump requirements.txt" && git push
+----
+
+==== Arbitrary Dependencies
+
+It is important to use a specific base image version tag in the `FROM` line of `Dockerfile`
+
+- :heavy_check_mark: `FROM ubuntu:3.9.1-buster`
+- :-1: `FROM fnndsc/ubuntu-python3:latest`
+
+You can install whatever else you want into your container image by listing the commands to install them in `Dockerfile`.
+
+== Release Checklist
 
 1. Do local test runs. See the link:Developer%27s-Guide#local-development[Developer's Guide]
-2. Make sure dependency versions in `requirements.txt` and `Dockerfile` are correct See below <<Dependencies>>
-3. Bump the version number in `setup.py`
+2. Make sure dependency versions in `requirements.txt` and `Dockerfile` are correct. See <<Version Pinning>>
+3. Bump the version number in `setup.py`. See <<Versioning>>
+4. Publish! See below, <<Making A Release>>
+
+== Making A Release
+
+First, increase the version number in `setup.py`. See <<Versioning>> for advice.
+
+Your next steps depend on whether your project configuration.
+
+If you've answered "yes" to https://github.com/FNNDSC/cookiecutter-chrisapp/wiki/CookieCutter-Questions#what-is-publish_from_github_actions[`publish_from_github_actions`], see <<Automatic Release>>. Else, you'll have to do a <<Manual Release>>.
+
+=== Manual Release
+
+Build your ChRIS plugin as a Docker container image with a versioned tag. For example, if your project repository is `myorg/pl-dosomething` and the version is `1.0.2`
+
+[source,bash]
+----
+docker build -t myorg/pl-dosomething:1.0.2 .
+docker push myorg/pl-dosomething:1.0.2
+----
+
+Next, generate a https://github.com/FNNDSC/cookiecutter-chrisapp/wiki/About-Plugins#plugin-definition[JSON representation] of your ChRIS plugin.
+
+[source,bash]
+----
+docker run --rm myorg/pl-dosomething:1.0.2 dosomething --json > ~/Downloads/description.json
+----
+
+Finally, you can upload `~/Downloads/description.json` to https://chrisstore.co/create
+
+=== Automatic Release
+
+
+If you are using https://github.com/FNNDSC/cookiecutter-chrisapp/wiki/Automatic-Builds[Automatic Builds from Github Actions],
+all you need to do is create a `git tag`.
+
+The best and easiest way is to make a Github release. The link to create releases is found on the home page of your Github repository. For more information, see https://docs.github.com/en/github/administering-a-repository/about-releases
+
+Alternatively, you can push a simple `git tag`.
+
+[source,baseh]
+----
+git tag 1.0.2
+git push --tags
+----
 
 == Style
 
@@ -123,22 +190,3 @@ Python code style and lint
 - pylint
 - flake8
 - isort
-
-== Dependencies
-
-Python dependencies can be added to `setup.py`.
-After a successful build, track which dependencies you have installed by
-generating the `requirements.txt` file.
-
-[source,bash]
-----
-docker run --rm local/{{ cookiecutter.app_repo_name }} -m pip freeze > requirements.txt
-----
-
-For the sake of reproducible builds, be sure that `requirements.txt`
-is up to date before you publish your code.
-
-[source,bash]
-----
-git add requirements.txt && git commit -m "Bump requirements.txt" && git push
-----
