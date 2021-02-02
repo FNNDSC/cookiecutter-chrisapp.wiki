@@ -59,8 +59,7 @@ CMD ["{{ cookiecutter.app_name }}", "--help"]
 
 First, increase the version number in `setup.py`. See <<Versioning>> for advice.
 
-Your next steps depend on whether your project configuration.
-
+Your next steps depend on your project configuration.
 If you've answered "yes" to https://github.com/FNNDSC/cookiecutter-chrisapp/wiki/CookieCutter-Questions#what-is-publish_from_github_actions[`publish_from_github_actions`], see <<Automatic Release>>. Else, you'll have to do a <<Manual Release>>.
 
 === Manual Release
