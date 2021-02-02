@@ -8,7 +8,7 @@ Please use https://semver.org/[semantic versioning].
 
 === Version Pinning
 
-Ensure that builds are *reproducible* by "freezing" the versions of other software which your ChRIS plugin depends on.
+Ensure that builds are *reproducible* by being specific about the versions (aka "freezing") of other software which your ChRIS plugin depends on.
 
 ==== Python Dependencies
 
