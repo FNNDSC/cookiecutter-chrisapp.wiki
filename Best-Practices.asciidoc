@@ -87,7 +87,7 @@ Finally, you can upload `~/Downloads/description.json` to https://chrisstore.co/
 If you are using https://github.com/FNNDSC/cookiecutter-chrisapp/wiki/Automatic-Builds[Automatic Builds from Github Actions],
 all you need to do is create a `git tag`.
 
-The best and easiest way is to make a Github release. The link to create releases is found on the home page of your Github repository. For more information, see https://docs.github.com/en/github/administering-a-repository/managing-releases-in-a-repository#creating-a-release
+The best and easiest way is to make a Github release. For more information, see https://docs.github.com/en/github/administering-a-repository/managing-releases-in-a-repository#creating-a-release
 
 Alternatively, you can push a simple `git tag`.
 
