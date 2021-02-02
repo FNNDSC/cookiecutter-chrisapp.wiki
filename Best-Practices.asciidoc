@@ -28,7 +28,7 @@ git add requirements.txt && git commit -m "Bump requirements.txt" && git push
 
 It is important to use a specific base image version tag in the `FROM` line of `Dockerfile`
 
-- :heavy_check_mark: `FROM ubuntu:3.9.1-buster`
+- :heavy_check_mark: `FROM python:3.9.1-buster`
 - :-1: `FROM fnndsc/ubuntu-python3:latest`
 
 You can install whatever else you want into your container image by listing the commands to install them in `Dockerfile`. For example, let's say your Python code makes calls to node.js scripts.
