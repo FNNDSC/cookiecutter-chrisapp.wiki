@@ -12,12 +12,15 @@ Ensure that builds are *reproducible* by "freezing" the versions of other softwa
 
 ==== Python Dependencies
 
+You can add Python dependencies to the `install_requires` list of `setup.py`.
+
 After a successful build, track which dependencies you have installed by
 generating the `requirements.txt` file.
 
 [source,bash]
 ----
-docker run --rm local/{{ cookiecutter.app_repo_name }} -m pip freeze > requirements.txt
+docker build -t local/pl-app .
+docker run --rm local/pl-app -m pip freeze > requirements.txt
 git add requirements.txt && git commit -m "Bump requirements.txt" && git push
 ----
 
@@ -28,7 +31,23 @@ It is important to use a specific base image version tag in the `FROM` line of `
 - :heavy_check_mark: `FROM ubuntu:3.9.1-buster`
 - :-1: `FROM fnndsc/ubuntu-python3:latest`
 
-You can install whatever else you want into your container image by listing the commands to install them in `Dockerfile`.
+You can install whatever else you want into your container image by listing the commands to install them in `Dockerfile`. For example, let's say your Python code makes calls to node.js scripts.
+
+.Dockerfile
+[source,Dockerfile]
+----
+FROM python:3.9.1-buster
+
+RUN apt-get update && apt-get install -y nodejs
+
+WORKDIR /usr/local/src
+COPY . .
+RUN pip install .
+
+CMD ["{{ cookiecutter.app_name }}", "--help"]
+
+----
+
 
 == Release Checklist
 
