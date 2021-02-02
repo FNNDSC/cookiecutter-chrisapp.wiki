@@ -24,7 +24,7 @@ In software engineering, it is a good practice to name discrete releases of your
 
 === What is `publish_from_github_actions`?
 
-tl;dr If you're a part of the FNNDSC, say "yes" (`1`).
+TIP: If you're a part of the FNNDSC, say "yes" (`1`).
 
 Setting this option will enable builds from Github Actions to be pushed to DockerHub and the https://chrisstore.co[ChRIS Store].
 
