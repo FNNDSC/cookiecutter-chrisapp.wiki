@@ -20,7 +20,7 @@ WARNING: if you are working on a machine at the FNNDSC, you might encounter <<lo
 
 === venv
 
-venv comes with Python 3, noting extra to install.
+venv comes with Python 3, nothing extra to install.
 
 [source,bash]
 ----
