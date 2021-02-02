@@ -1,0 +1,31 @@
+=== What is `app_name` and `app_python_class_name`?
+
+Aren't they pretty much the same as `app_repo_name`? Kinda.
+
+It is safe to choose the defaults. If you choose to set custom values, make sure they are "computer-friendly" words.
+
+=== What is `app_type`?
+
+https://github.com/FNNDSC/cookiecutter-chrisapp/wiki/About-Plugins
+
+=== What is `app_title`?
+
+A short description which should be "human-friendly" (in contrast to `app_repo_name`, `app_name`, and `app_python_class_name` which are meant to be "computer-friendly").
+
+E.g. `app_repo_name` might be `pl-freesurfer` then `app_title` might be "FreeSurfer: the brain MRI pipeline`.
+
+=== What is `app_documentation`?
+
+A hyperlink to where ever you have documents explaining usage of your ChRIS plugin.
+
+=== What is `app_version`?
+
+In software engineering, it is a good practice to name discrete releases of your software, indicating distributions which are suitable for others to use. By versioning your releases, you are preventing backwards and forwards incompatibilities for users of your ChRIS plugin.
+
+=== What is `publish_from_github_actions`?
+
+tl;dr If you're a part of the FNNDSC, say "yes" (1).
+
+Setting this option will enable builds from Github Actions to be pushed to DockerHub and the https://chrisstore.co[ChRIS Store].
+
+https://github.com/FNNDSC/cookiecutter-chrisapp/wiki/Automatic-Builds
