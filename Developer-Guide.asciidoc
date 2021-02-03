@@ -1,12 +1,16 @@
-= Plugin Developer Guide Notes
+= Plugin Developer Guide
+
+This document explains two mechanisms for running and further developing your plugin. The first is using a local container build, the second is to directly install to a local python virtual environment.
 
 == Local Development (and debugging)
 
-We recommend running your plugin only from a docker image, and _not on the metal_. We do recognize that in some cases, however, running quickly _on the metal_ might be desired. In that case, the installation vector is using `pip install .` to a local python virtual environment.
+We recommend running your plugin only from a docker image, and _not on the metal_. Certainly in this manner you completely replicate the execution environment of your application and can immediately determine lost or implicit dependencies and just buffer your application from a possibly idiosyncratic host environment. Afteral, the plugin is supposed to be run as a container, so it is really best practice to develop and debug it containerized. 
 
-Remember that a ChRIS plugin code as created by the ``cookiecutter`` is really only a module or a stub on your system. Though you might have edited the actual `app.py` code, this code is not *runnable* just as is. The act of creating a fully fledged `ChRIS` plugin is reliant on _installing_ the application correctly, in other words, creating the driving script that uses your module. 
+We do recognize that in some cases, however, running quickly _on the metal_ might be desired. In that case, the installation vector is using `pip install .` to a local python virtual environment.
 
-In order to create the final working script, we leverage the ``setup.py`` to automatically create and install this script for you. In the case of the containerzied build, this script is created within the container. If leverage ``setup.py`` directly on your system, the script is created in your python virtual environment.
+Remember that ChRIS plugin code as created by the ``cookiecutter`` is really only a module or a stub on your system. Though you might have edited the actual `app.py` code, this code is not *runnable* just as is. The act of creating a fully fledged `ChRIS` plugin is reliant on _installing_ the application correctly, in other words, creating the driving script that uses your module. 
+
+In order to create the final working script, we leverage the Python ``setup.py`` infrastructure to automatically create and install this script for you. In the case of the containerzied build, this script is created within the container. If you leverage ``setup.py`` directly on your system, the script is created in your python virtual environment.
 
 === Using docker to build and run a local container
 
