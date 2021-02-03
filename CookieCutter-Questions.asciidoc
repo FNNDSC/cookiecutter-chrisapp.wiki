@@ -2,7 +2,7 @@
 
 Aren't they pretty much the same as `app_repo_name`? Kinda.
 
-It is safe to choose the defaults. If you choose to set custom values, make sure they are "computer-friendly" words.
+It is safe to choose the defaults. If you choose to set custom values, make sure they are "computer-friendly" words. By convention, we typically prefix `ChRIS` plugin `app_name` with `pl-`. You are free to follow or ignore this convention.
 
 === What is `app_type`?
 
