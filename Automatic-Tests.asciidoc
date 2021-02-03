@@ -1,6 +1,6 @@
 Automated tests are a chore, however they are vital to software engineering.
 
-This is not a guide on how to properly test your Python code, that is too big of a topic. Rather, here are two quick tips:
+This is not a guide on how to properly test your Python code, that is too big of a topic. Rather, here are three quick tips:
 
 :sectnums:
 == Adding Tests
@@ -9,42 +9,34 @@ Unit tests can be added to the `{{ app_name }}/tests/test_*.py` file.
 
 == Automatic Testing
 
-Tests can run automatically in Github Actions.
+Tests run automatically, and by default you get email notifications for failing tests.
 
-In `.github/workflows/ci.yml` delete the `if: false` line under `test:`
-
-.github/workflows/ci.yml
-[source,patch]
-----
-@@ -21,8 +21,6 @@ on:
- 
- jobs:
-   test:
--    # testing is disabled by default, delete the line below to enable testing
--    if: false
-     runs-on: ubuntu-20.04
-     steps:
-       - uses: actions/checkout@v2
-----
-
+=== Enforce Passing Tests
 
 Taking it one step further, you can add `needs: [test]` under `publish:` to enforce passing tests as a precondition for automatic building and publishing of your ChRIS plugin.
 
 .github/workflows/ci.yml
 [source,patch]
 ----
-@@ -21,8 +21,6 @@ on:
- 
- jobs:
-   test:
--    # testing is disabled by default, delete the line below to enable testing
--    if: false
-     runs-on: ubuntu-20.04
-     steps:
-       - uses: actions/checkout@v2
-@@ -34,6 +32,7 @@ jobs:
+@@ -34,6 +34,7 @@ jobs:
    publish:
      if: github.event_name == 'push' || github.event_name == 'release'
      runs-on: ubuntu-20.04
 +    needs: [ test ]
+----
+
+=== Disable Automatic Testing
+
+You can disable testing by adding (or uncommenting) the line `if: false` below `test:` in `.github/workflows/ci.yml`
+
+.github/workflows/ci.yml
+[source,patch]
+----
+@@ -22,7 +22,7 @@ on:
+ jobs:
+   test:
++    if: false
+     runs-on: ubuntu-20.04
+     steps:
+       - uses: actions/checkout@v2
 ----
