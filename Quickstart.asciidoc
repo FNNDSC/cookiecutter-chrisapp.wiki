@@ -65,9 +65,6 @@ docker build -t fnndsc/pl-projectapp:1.0.0 .
 docker push fnndsc/pl-projectapp:1.0.0
 ----
 
-Automate this step:
-https://github.com/FNNDSC/cookiecutter-chrisapp/wiki/Automatic-Builds#dockerhub
-
 == Register your plugin
 
 Produce a link:About-Plugins#plugin-definition[_representation_ (in JSON)]
@@ -89,3 +86,6 @@ Congratulations! Your app is now on chrisstore.co.
 
 Continue on to our link:Developer%27s-Guide[developer's guide]
 to learn about advanced tips and tricks.
+
+The last two steps, building and uploading your ChRIS plugin, can be automated. Find out how:
+https://github.com/FNNDSC/cookiecutter-chrisapp/wiki/Automatic-Builds
