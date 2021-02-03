@@ -14,7 +14,14 @@ In order to create the final working script, we leverage the Python ``setup.py``
 
 === Using docker to build and run a local container
 
-Build a local version of your plugin -- see https://github.com/FNNDSC/cookiecutter-chrisapp/wiki/Quickstart#5-build-container-images[here].
+Build a local version of your plugin 
+
+[source,bash]
+----
+    docker build -t local/pl-app:1.0.0 .
+----
+
+(alternatively, you can build a version and push to dockerhub: -- see https://github.com/FNNDSC/cookiecutter-chrisapp/wiki/Quickstart#5-build-container-images[here].)
 
 The developer workflow mostly requires only one single local build. Subsequent edits to your source plugin do not require a container rebuild provided you volume map your application into the created container. In this manner, you build a container, run it once or twice, then volume map your module app into the container and continue developing:
 
