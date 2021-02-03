@@ -55,3 +55,7 @@ python -m venv venv && source venv/bin/activate  # optional
 pip install -e .
 appname --man
 ----
+
+== More
+
+Automate your tests! https://github.com/FNNDSC/cookiecutter-chrisapp/wiki/Automatic-Tests
