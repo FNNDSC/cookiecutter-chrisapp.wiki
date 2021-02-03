@@ -8,7 +8,7 @@ For local development and debugging, you only need to https://github.com/FNNDSC/
 ----
 docker run --rm -ti -u $(id -u)                                              \
            -v $PWD/appname:/usr/local/lib/python3.9/site-packages/appname:ro \
-           fnndsc/pl-appname:latest appname [<cliflags>] /incoming /outgoing
+           local/pl-appname appname [<cliflags>] /incoming /outgoing
 ----
 
 * `:ro` mounts the volume as "read-only," files cannot be changed from within the container
@@ -18,10 +18,24 @@ It may be useful to start a container as an interactive shell instead of running
 
 [source,bash]
 ----
-docker run --rm                                                                \ 
+docker run --rm --name=my-plugin-shell -u $(id -u)                             \ 
            -v $PWD/appname:/usr/local/lib/python3.9/site-packages/appname:ro   \
-           --entrypoint /bin/bash -it                                          \
-           fnndsc/pl-appname:latest
+           -it --entrypoint /bin/bash                                          \
+           local/pl-appname
+----
+
+In a second terminal window, run
+
+[source,bash]
+----
+docker exec -it -u root my-plugin-shell /bin/bash
+----
+
+To launch a second interactive shell inside the same container, but as the admin user so that you can install additional packages like
+
+[source,bash]
+----
+apt update && apt install inetutils-ping vim
 ----
 
 === Python Without Docker
