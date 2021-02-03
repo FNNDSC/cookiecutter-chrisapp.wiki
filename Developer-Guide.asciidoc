@@ -14,11 +14,11 @@ In order to create the final working script, we leverage the Python ``setup.py``
 
 === Using docker to build and run a local container
 
-Build a local version of your plugin 
+Build a local version of your plugin. The ``Dockerfile`` created by the ``cookiecutter`` contains some example snippets to this effect. Essentially all you do is (obviously replace `pl-app` appropriately):
 
 [source,bash]
 ----
-    docker build -t local/pl-app:1.0.0 .
+docker build -t local/pl-app:1.0.0 .
 ----
 
 (alternatively, you can build a version and push to dockerhub: -- see https://github.com/FNNDSC/cookiecutter-chrisapp/wiki/Quickstart#5-build-container-images[here].)
