@@ -47,7 +47,7 @@ https://github.com/FNNDSC/cookiecutter-chrisapp/blob/master/%7B%7Bcookiecutter.a
 Essentially, you'll need to `pip install` your app.
 
 It is recommended to use
-https://github.com/FNNDSC/cookiecutter-chrisapp/wiki/Best-Practices#venv[venv].
+https://github.com/FNNDSC/cookiecutter-chrisapp/wiki/Python-Woes#venv[venv].
 
 [source,bash]
 ----
