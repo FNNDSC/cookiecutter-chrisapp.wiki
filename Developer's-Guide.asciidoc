@@ -56,6 +56,14 @@ pip install -e .
 appname --man
 ----
 
-== More
+== Can I automate testing?
 
-Automate your tests! https://github.com/FNNDSC/cookiecutter-chrisapp/wiki/Automatic-Tests
+Yes! Automatic tests are very important and greatly improve the quality of your software.
+
+https://github.com/FNNDSC/cookiecutter-chrisapp/wiki/Automatic-Tests
+
+== Why Do I Get Emails About "Run Failed: CI"?
+
+`cookiecutter-chrisapp` produces boilerplate (aka starter code) for writing unit tests. These are run on Github after every `git push`.
+
+You should write proper tests for your ChRIS plugin. However, you may also simply disable testing. See https://github.com/FNNDSC/cookiecutter-chrisapp/wiki/Automatic-Tests#22-disable-automatic-testing
