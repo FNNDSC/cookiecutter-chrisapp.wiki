@@ -22,10 +22,24 @@ A hyperlink to where ever you have documents explaining usage of your ChRIS plug
 
 In software engineering, it is a good practice to name discrete releases of your software, indicating distributions which are suitable for others to use. By versioning your releases, you are preventing backwards and forwards incompatibilities for users of your ChRIS plugin.
 
-=== What is `publish_from_github_actions`?
+=== What is `test_automatically`?
+
+Use Github Actions to run your unit tests each time you push. If you add code without changing the generated tests, you'll probably https://github.com/FNNDSC/cookiecutter-chrisapp/wiki/Developer-Guide#why-do-i-get-emails-about-run-failed-ci[get emails titled "Run Failed: CI"].
+
+https://github.com/FNNDSC/cookiecutter-chrisapp/wiki/Automatic-Tests
+
+=== What is `publish_automatically`?
+
+Use Github Actions to automatically build your Docker image and push it to Dockerhub. Tagged commits are also released to the https://chrisstore.co[ChRIS Store].
 
 TIP: If you're a part of the FNNDSC, say "yes" (`1`).
 
-Setting this option will enable builds from Github Actions to be pushed to DockerHub and the https://chrisstore.co[ChRIS Store].
-
 https://github.com/FNNDSC/cookiecutter-chrisapp/wiki/Automatic-Builds
+
+=== What are `platforms`?
+
+List of target architectures you want your automatically built docker image to be compatible with.
+
+CAUTION: Muti-arch builds are experimental, can take a long time, and might require workarounds. You can disable foreign architectures by giving the value `linux/amd64`
+
+https://github.com/FNNDSC/cookiecutter-chrisapp/wiki/Multi-Architectural-Images
