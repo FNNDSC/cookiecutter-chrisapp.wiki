@@ -89,4 +89,22 @@ https://github.com/FNNDSC/cookiecutter-chrisapp/wiki/Automatic-Tests
 
 `cookiecutter-chrisapp` produces boilerplate (aka starter code) for writing unit tests. These are run on Github after every `git push`.
 
-You should write proper tests for your ChRIS plugin. However, you may also simply disable testing. See https://github.com/FNNDSC/cookiecutter-chrisapp/wiki/Automatic-Tests#22-disable-automatic-testing
+You should write proper tests for your ChRIS plugin. However, you may also simply disable testing. See https://github.com/FNNDSC/cookiecutter-chrisapp/wiki/Automatic-Tests#22-disable-automatic-testing[Automatic Tests#22-disable-automatic-testing]
+
+== My Automatic Build Is Stuck or Crashing After Hours
+
+The automatic build is configured by default to target multiple architectures:
+
+- x86_64 (`amd64`, "native" for most computers)
+- PowerPC (`ppc64le`, used by supercomputers in the https://massopen.cloud/[MOC])
+- ARM64 (`arm64`, native for upcoming Apple Macs, and most smartphones)
+
+x86_64 builds are usually seamless and work as-expected.
+Unfortunately, there are discrepancies between the architectures. "Automatic" does not mean "without effort."
+Successful cross-compilation requires some effort to understand these discrepancies.
+
+https://github.com/FNNDSC/ubuntu-python3/wiki/Docker-and-Python-Quirks-on-PowerPC
+
+== Giving Up on Automatic Builds
+
+You can change which platforms your build targets. Instructions in https://github.com/FNNDSC/cookiecutter-chrisapp/wiki/Automatic-Builds[Automatic Builds]
