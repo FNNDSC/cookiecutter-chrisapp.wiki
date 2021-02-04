@@ -103,7 +103,7 @@ x86_64 builds are usually seamless and work as-expected.
 Unfortunately, there are discrepancies between the architectures. "Automatic" does not mean "without effort."
 Successful cross-compilation requires some effort to understand these discrepancies.
 
-https://github.com/FNNDSC/ubuntu-python3/wiki/Docker-and-Python-Quirks-on-PowerPC
+https://github.com/FNNDSC/cookiecutter-chrisapp/wiki/Multi-Architectural-Images
 
 == Giving Up on Automatic Builds
 
