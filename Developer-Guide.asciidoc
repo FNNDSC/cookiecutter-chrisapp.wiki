@@ -107,4 +107,4 @@ https://github.com/FNNDSC/ubuntu-python3/wiki/Docker-and-Python-Quirks-on-PowerP
 
 == Giving Up on Automatic Builds
 
-You can change which platforms your build targets. Instructions in https://github.com/FNNDSC/cookiecutter-chrisapp/wiki/Automatic-Builds[Automatic Builds]
+You can change which platforms your build targets. Instructions in https://github.com/FNNDSC/cookiecutter-chrisapp/wiki/Automatic-Builds#disable-cross-compilation[Automatic Builds]
