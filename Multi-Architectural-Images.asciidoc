@@ -1,0 +1,150 @@
+= Introduction
+
+We are interested in targeting multiple CPU architectures.
+
+.Computer Architectures
+|===
+|Common Name | Code Name | Reason
+
+|Intel or AMD x86_64
+|`amd64`
+|"Native" for most computers
+
+|PowerPC 64 Little-Endian
+|`ppc64le`
+|Used by IBM Power9 supercomputers in the https://massopen.cloud/[MOC]
+
+|ARM64
+|`arm64`
+| Native for upcoming Apple Macs, and most smartphones
+
+|===
+
+== Manifest List
+
+"Manifest list" is the technically correct term for a multi-architectural docker container image.
+
+https://docs.docker.com/registry/spec/manifest-v2-2/#manifest-list
+
+[%collapsible]
+====
+
+A single tag in a Docker registry (e.g. `docker.io/ubuntu:bionic` or `docker.io/fnndsc/ubuntu-python3:latest`) can refer to multiple images for different architectures. When a local docker engine executes `docker pull` or `FROM` in a Dockerfile, the correct image that matches the host's native architecture is used.
+
+`Dockerfile` that uses a multi-architectural base image `FROM python:3.9.1-slim-buster` their Dockerfile (most `fnndsc/pl-*` plugins for ChRIS) can also be built for multiple architectures. You can simply build the same `Dockerfile` on different hosts without modification, or follow the steps below to build cross-platform.
+
+=== Local Build
+
+Linux x86_64 (check with `uname -sm`) can use https://github.com/multiarch/qemu-user-static[QEMU emulation] to do cross-compilation.
+
+First, make sure you have Docker CLI experimetnal features enabled.
+https://github.com/docker/buildx#docker-ce
+
+[source,bash]
+----
+docker run --rm --privileged aptman/qus -s -- -p ppc64le
+docker buildx create --name moc_builder --use
+
+# this command actually does nothing
+# you need to specify an output type, e.g.
+# --push  (to a registry like DockerHub)
+# --load  (not even supported)
+# --output=type=oci,dest=image.tar  (export to file)
+docker buildx build -t fnndsc/pl-projectname --platform linux/amd64,linux/ppc64le .
+
+# clean up
+docker buildx rm
+docker run --rm --privileged aptman/qus -- -r
+----
+
+====
+
+Manifest lists are an advanced feature. While the specification itself is official, the actual tools used to create manifest lists are considered experimental. Not every repository complies with manifest lists. For example, see below about images for <<GPU,Nvidia CUDA>>.
+
+= Obstacles
+
+Only x86_64 builds work as-expected.
+Non-x86_64 builds are possible via platform https://github.com/multiarch/qemu-user-static[emulation], which is rather slow but pretty reliable.
+Unfortunately, there are more problems which make builds even slower or unsuccessful, usually both.
+
+== GPU
+
+To our current knowledge, there is no multi-architectural base image with GPU support which supports multiple platforms. Nvidia provides the GPL-licensed base images:
+
+.CUDA Base Images
+|===
+|Architecture | Selected Tags
+
+|https://hub.docker.com/r/nvidia/cuda[x86_64]
+|`nvidia/cuda:11.2.0-devel-ubi8` and `nvidia/cuda:11.2.0-devel`
+
+|https://hub.docker.com/r/nvidia/cuda-arm64[nvidia/cuda-arm64]
+|`nvidia/cuda-arm64:11.2.0-devel-ubi8` and `nvidia/cuda-arm64:11.2.0-devel`
+
+|https://hub.docker.com/r/nvidia/cuda-ppc64le[nvidia/cuda-ppc64le]
+|`nvidia/cuda-ppc64le:11.2.0-devel-ubi8`
+
+|===
+
+We plan to create a manifest list of these images. However, the project is currently blocked.
+GPU support in Docker is poor, and it doesn't even hold up to the ultimate cause for containers: portability.
+The host Nvidia drivers must be at a sufficient version to support the version of CUDA inside the container.
+
+Nvidia has an experimental technology to deploy drivers via containers.
+The concept seems esoteric, though we are watching this development with hope.
+
+https://docs.nvidia.com/datacenter/cloud-native/driver-containers/overview.html
+
+== Binaries
+
+Compiled libraries (aka _binaries_, also commonly described as "C code") have limited cross-platform support.
+
+=== Python
+
+You may think that Python is an interpreted, multi-platform language, and you would be right.
+However, the power of Python more often comes from how it is used to interface with compiled libraries.
+https://numpy.org/[Numpy] is the most well-known example. Many Python projects depend on one such library.
+
+Some Python libraries like _numpy_ work without fuss on non-x86_64 platforms, however builds will be very slow.
+Others may require workarounds.
+
+https://github.com/FNNDSC/cookiecutter-chrisapp/wiki/Docker-and-Python-Quirks-on-PowerPC
+
+=== C Code and Other Languages
+
+You have three options, none of them are particularly easy.
+
+==== Use a base image
+
+It is pretty rare that vendors provide multi-arch images containing the desired library.
+They do exist, or you can create them yourself (i.e. <<build-from-source>>).
+
+Example: https://github.com/FNNDSC/pl-civet/blob/master/Dockerfile[pl-civet] uses the base image https://hub.docker.com/r/fnndsc/civet[fnndsc/civet]
+
+==== Download pre-compiled binaries
+
+Use scripting (`$(uname -s)` and `$(uname -p)`) to dynamically resolve the download URL based on container image version.
+
+Example: https://github.com/FNNDSC/pl-fetal-brain-assessment[pl-fetal-brain-assessment] and Conda.
+
+.Dockerfile
+[source,Dockerfile]
+----
+FROM nvidia/cuda:11.1.1-devel-ubuntu20.04 AS conda-installer
+
+RUN apt-get update \
+    && apt-get install -qq curl \
+    && curl -so /tmp/install-conda.sh \
+    https://repo.anaconda.com/miniconda/Miniconda3-py38_4.8.3-$(uname -s)-$(uname -p).sh \
+    && bash /tmp/install-conda.sh -b -p /opt/conda
+
+FROM nvidia/cuda:11.1.1-devel-ubuntu20.04
+WORKDIR /usr/local/src
+
+COPY --from=conda-installer /opt/conda /opt/conda
+----
+
+==== Build from source
+
+Obtain the (open) source code for the library, and compile it yourself in `Dockerfile`.
+To minimize image size, https://docs.docker.com/develop/develop-images/multistage-build/[use multi-stage builds].
