@@ -2,6 +2,54 @@
 
 This document explains two mechanisms for running and further developing your plugin. The first is using a local container build, the second is to directly install to a local python virtual environment.
 
+== Where do I put my code?
+
+For a ChRIS plugin named `pl-myproject`, add the code to the generated file `myproject/myproject.py`. Near the end of the file you will find the functions
+
+- `define_parameters(self)`: specify input variables here
+- `run(self, options)`: functionality goes here
+
+Refer to https://github.com/FNNDSC/pl-simpledsapp/blob/master/simpledsapp/simpledsapp.py[pl-simpledsapp] as an example.
+
+TIP: Large scripts can be organized into new, separate files which define functions or classes that can be called by the `run` method of `myproject/myproject.py`.
+
+=== What are these other files?
+
+.Project Tree
+|===
+|File Name | Purpose
+
+|`myproject/myproject.py`
+|Main source code for your app, the entrypoint.
+
+|`myproject/__init__.py`
+|Python module boilerplate (don't worry about it).
+
+|`myproject/__main__.py`
+|Python script boilerplate (don't worry about it).
+
+|`Dockerfile`
+|Defines how to build a container image of your app. https://github.com/FNNDSC/cookiecutter-chrisapp/wiki/Introduction-to-Docker[What is Docker?]
+
+|`.github/workflows/ci.yml`
+|Automates https://github.com/FNNDSC/cookiecutter-chrisapp/wiki/Automatic-Tests[testing] and https://github.com/FNNDSC/cookiecutter-chrisapp/wiki/Automatic-Builds[building], aka "continuous integration" (don't worry about it).
+
+|`.gitignore`
+|Prevents private or temporary files from being uploaded publicly when you push to Github. https://git-scm.com/docs/gitignore[.gitignore]
+
+|`LICENSE`
+|Legal document. The default license is https://opensource.org/licenses/MIT["MIT License,"] which is simple and free.
+
+|`README.rst`
+|Introductory documentation. Please keep this up to date and write thoroughly!
+
+|`requirements.txt`
+|Lists exact Python library dependencies.
+
+|`setup.py`
+|Describes meta-information (such as project name, title, author) and how the Python package manger `pip` should install your application.
+|===
+
 == Local Development (and debugging)
 
 We recommend running your plugin only from a docker image, and _not on the metal_. Certainly in this manner you completely replicate the execution environment of your application and can immediately determine lost or implicit dependencies and just buffer your application from a possibly idiosyncratic host environment. Afteral, the plugin is supposed to be run as a container, so it is really best practice to develop and debug it containerized. 
