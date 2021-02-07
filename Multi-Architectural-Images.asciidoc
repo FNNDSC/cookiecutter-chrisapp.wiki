@@ -33,7 +33,12 @@ A single tag in a Docker registry (e.g. `docker.io/ubuntu:bionic` or `docker.io/
 
 `Dockerfile` that uses a multi-architectural base image `FROM python:3.9.1-slim-buster` their Dockerfile (most `fnndsc/pl-*` plugins for ChRIS) can also be built for multiple architectures. You can simply build the same `Dockerfile` on different hosts without modification, or follow the steps below to build cross-platform.
 
-*Local Build*
+====
+
+Manifest lists are an advanced feature. While the specification itself is official, the actual tools used to create manifest lists are considered experimental. Not every repository complies with manifest lists. For example, see below about images for <<GPU,Nvidia CUDA>>.
+
+
+== Local Build
 
 Linux x86_64 (check with `uname -sm`) can use https://github.com/multiarch/qemu-user-static[QEMU emulation] to do cross-compilation.
 
@@ -56,10 +61,6 @@ docker buildx build -t fnndsc/pl-projectname --platform linux/amd64,linux/ppc64l
 docker buildx rm
 docker run --rm --privileged aptman/qus -- -r
 ----
-
-====
-
-Manifest lists are an advanced feature. While the specification itself is official, the actual tools used to create manifest lists are considered experimental. Not every repository complies with manifest lists. For example, see below about images for <<GPU,Nvidia CUDA>>.
 
 = Obstacles
 
