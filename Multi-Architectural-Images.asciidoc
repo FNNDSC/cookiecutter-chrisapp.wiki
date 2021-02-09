@@ -123,7 +123,6 @@ Instead of listing in your requirements.txt
 ----
 numpy==1.18.4
 opencv-python==4.2.0.32
-tensorflow==1.13.2
 scikit-image==0.18.1
 ----
 
@@ -134,7 +133,7 @@ Use `apt-get` instead
 ----
 FROM python:3.9.1-slim-buster
 RUN apt-get update \
-    && apt-get install -y python3-numpy python3-opencv python3-keras python3-skimage-lib \
+    && apt-get install -y python3-numpy python3-opencv python3-skimage-lib \
     && rm -rf /var/lib/apt/lists/*
 ----
 
