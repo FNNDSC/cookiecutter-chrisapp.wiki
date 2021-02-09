@@ -139,18 +139,23 @@ RUN apt-get update \
 
 You'll have to gamble with the https://github.com/FNNDSC/cookiecutter-chrisapp/wiki/Best-Practices#version-pinning[versions].
 
-=== C Code and Other Languages
-
-You have three options, none of them are particularly easy.
-
-==== Use a base image
+=== Use a base image
 
 It is pretty rare that vendors provide multi-arch images containing the desired library.
 They do exist, or you can create them yourself (i.e. <<build-from-source>>).
 
-Example: https://github.com/FNNDSC/pl-civet/blob/master/Dockerfile[pl-civet] uses the base image https://hub.docker.com/r/fnndsc/civet[fnndsc/civet]
+=== Create a Manifest List
 
-==== Download pre-compiled binaries
+If you found existing images for the same software on different platforms,
+but with different tag names, you can create a manifest list.
+
+[source,bash]
+----
+docker manifest create fnndsc/tensorflow:1.15.3 ibmcom/tensorflow-ppc64le:1.15.3 tensorflow/tensorflow:1.15.3
+docker manifest push fnndsc/tensorflow:1.15.3
+----
+
+=== Download pre-compiled binaries
 
 Use scripting (`$(uname -s)` and `$(uname -p)`) to dynamically resolve the download URL based on container image version.
 
@@ -173,7 +178,7 @@ WORKDIR /usr/local/src
 COPY --from=conda-installer /opt/conda /opt/conda
 ----
 
-==== Build from source
+=== Build from source
 
 Obtain the (open) source code for the library, and compile it yourself in `Dockerfile`.
 To minimize image size, https://docs.docker.com/develop/develop-images/multistage-build/[use multi-stage builds].
