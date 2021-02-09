@@ -111,6 +111,35 @@ Others may require workarounds.
 
 https://github.com/FNNDSC/cookiecutter-chrisapp/wiki/Docker-and-Python-Quirks-on-PowerPC
 
+=== OS Package Manager for Python Dependencies
+
+The Debian-based images benefit from the wealth of packages available in Debian's repositories.
+Instead of using `pip` to install packages from PyPi, installing your Python libraries as system dependencies
+is guaranteed to work.
+
+Instead of listing in your requirements.txt
+
+.requirements.txt
+----
+numpy==1.18.4
+opencv-python==4.2.0.32
+tensorflow==1.13.2
+scikit-image==0.18.1
+----
+
+Use `apt-get` instead
+
+.Dockerfile
+[source,Dockerfile]
+----
+FROM python:3.9.1-slim-buster
+RUN apt-get update \
+    && apt-get install -y python3-numpy python3-opencv python3-keras python3-skimage-lib \
+    && rm -rf /var/lib/apt/lists/*
+----
+
+You'll have to gamble with the https://github.com/FNNDSC/cookiecutter-chrisapp/wiki/Best-Practices#version-pinning[versions].
+
 === C Code and Other Languages
 
 You have three options, none of them are particularly easy.
