@@ -38,8 +38,12 @@ https://github.com/FNNDSC/cookiecutter-chrisapp/wiki/Automatic-Builds
 
 === What are `platforms`?
 
-List of target architectures you want your automatically built docker image to be compatible with.
+List of target architectures you want your automatically built docker image to be compatible with. Choose default if not sure.
 
-CAUTION: Muti-arch builds are experimental, can take a long time, and might require workarounds. You can disable foreign architectures by giving the value `linux/amd64`
+CAUTION: Muti-arch builds are experimental, can take a long time, and might require workarounds.
+
+Complete options here: https://github.com/tonistiigi/binfmt#build-test-image
 
 https://github.com/FNNDSC/cookiecutter-chrisapp/wiki/Multi-Architectural-Images
+
+Advanced 
