@@ -53,7 +53,7 @@ generating the `requirements.txt` file.
 [source,bash]
 ----
 docker build -t local/pl-app .
-docker run --rm local/pl-app -m pip freeze > requirements.txt
+docker run --rm local/pl-app pip freeze > requirements.txt
 git add requirements.txt
 git commit -m "Bump requirements.txt"
 ----
