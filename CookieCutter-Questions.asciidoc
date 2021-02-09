@@ -45,5 +45,4 @@ CAUTION: Muti-arch builds are experimental, can take a long time, and might requ
 Complete options here: https://github.com/tonistiigi/binfmt#build-test-image
 
 https://github.com/FNNDSC/cookiecutter-chrisapp/wiki/Multi-Architectural-Images
-
-Advanced 
+ 
