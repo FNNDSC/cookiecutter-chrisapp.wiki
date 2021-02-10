@@ -131,13 +131,34 @@ Use `apt-get` instead
 .Dockerfile
 [source,Dockerfile]
 ----
-FROM python:3.9.1-slim-buster
+FROM fnndsc/tensorflow:1.15.3
 RUN apt-get update \
     && apt-get install -y python3-numpy python3-opencv python3-skimage-lib \
     && rm -rf /var/lib/apt/lists/*
 ----
 
 You'll have to gamble with the https://github.com/FNNDSC/cookiecutter-chrisapp/wiki/Best-Practices#version-pinning[versions].
+
+If your list is super long, create a new file
+
+.apt-requirements.txt
+----
+python3-numpy
+python3-opencv
+python3-skimage-lib
+----
+
+And install packages from a list
+
+.Dockerfile
+[source,Dockerfile]
+----
+FROM fnndsc/tensorflow:1.15.3
+COPY apt-requirements.txt /tmp/apt-requirements.txt
+RUN apt-get update \
+    && apt-get install -y $(< /tmp/apt-requirements.txt) \
+    && rm -rf /var/lib/apt/lists/* /tmp/apt-requirements.txt
+----
 
 === Use a base image
 
