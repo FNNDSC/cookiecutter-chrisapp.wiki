@@ -160,6 +160,14 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/* /tmp/apt-requirements.txt
 ----
 
+Even though the base image is supposed to be frozen and stable, it seems like deprecated `numpy` functions break `python3-skimage-lib` on Ubuntu 18.04.
+
+Package versions are bumped up in Ubuntu 20.04 however the dependency trees are much more bloated: `python3-skimage-lib` is 1084 MB to install up from 116 MB.
+
+=== Conda
+
+TODO 
+
 === Use a base image
 
 It is pretty rare that vendors provide multi-arch images containing the desired library.
