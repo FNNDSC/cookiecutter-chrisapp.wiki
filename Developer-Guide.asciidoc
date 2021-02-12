@@ -52,7 +52,7 @@ TIP: Large scripts can be organized into new, separate files which define functi
 
 == Local Development (and debugging)
 
-We recommend running your plugin only from a docker image, and _not on the metal_. Certainly in this manner you completely replicate the execution environment of your application and can immediately determine lost or implicit dependencies and just buffer your application from a possibly idiosyncratic host environment. Afteral, the plugin is supposed to be run as a container, so it is really best practice to develop and debug it containerized. 
+We recommend running your plugin only from a docker image, and _not on the metal_ (i.e. without docker). Certainly in this manner you completely replicate the execution environment of your application and can immediately determine lost or implicit dependencies and just buffer your application from a possibly idiosyncratic host environment. Afteral, the plugin is supposed to be run as a container, so it is really best practice to develop and debug it containerized. 
 
 We do recognize that in some cases, however, running quickly _on the metal_ might be desired. In that case, the installation vector is using `pip install .` to a local python virtual environment.
 
@@ -108,6 +108,17 @@ To launch a second interactive shell inside the same container, but as the admin
 ----
 apt update && apt install inetutils-ping vim
 ----
+
+=== Logging Timestamps
+
+If you add logging to your app which prints timestamps, they may seem off.
+
+The timezone inside of containers defaults to UTC. You can change this by mounting your host's timezone configuration.
+
+----
+docker run -v /etc/localtime:/etc/localtime:ro ubuntu date
+----
+
 
 === Python Without Docker
 
