@@ -1,10 +1,10 @@
 ## Docker for Doctors
 
-Analogy: your lab recently made a novel discovery, however outside collaborators are unable to reproduce your results.
-What if you could put samples in a freezer and just ship the whole thing to them?
-
 This is _Docker_, oversimplified.
 _Docker_ aims to address the _"well it works on my machine"_ problem. Code you write would run perfectly well on your own computer. However, it might not work on a friend's computer[¹](#Footnotes). Docker guarantees portability of your software. Think of it like sending out mini-computers containing your code[²](#footnotes).
+
+Analogy for wet-lab technicians: your lab recently made a novel discovery, however outside collaborators are unable to reproduce your results.
+What if you could put samples in a freezer and just ship the whole thing to them?
 
 ## Concepts
 
