@@ -32,7 +32,8 @@ You can install whatever else you want into your container image by listing the 
 ----
 FROM python:3.9.1-buster
 
-RUN apt-get update && apt-get install -y nodejs
+RUN apt-get update && apt-get install -y nodejs \
+    && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /usr/local/src
 COPY . .
