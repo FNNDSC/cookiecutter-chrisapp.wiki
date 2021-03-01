@@ -28,6 +28,8 @@ Each time you push to Github, container images should be rebuilt and pushed to D
 
 During cookiecutter creation, answer "yes" (`1`) to `publish_from_github_actions`?
 
+TIP: The `cookiecutter-chrisapp` outputs Github Actions configuration to `.github/workflows/ci.yml`
+
 Your Github repository settings should define the following secrets. For help, see
 https://docs.github.com/en/actions/reference/encrypted-secrets
 
