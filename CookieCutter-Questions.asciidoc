@@ -22,6 +22,10 @@ A hyperlink to where ever you have documents explaining usage of your ChRIS plug
 
 In software engineering, it is a good practice to name discrete releases of your software, indicating distributions which are suitable for others to use. By versioning your releases, you are preventing backwards and forwards incompatibilities for users of your ChRIS plugin.
 
+=== What is `app_category`?
+
+A generic tag describing the genre of your app. There is no convention but we take inspiration from https://www.nitrc.org/
+
 === What is `test_automatically`?
 
 Use Github Actions to run your unit tests each time you push. If you add code without changing the generated tests, you'll probably https://github.com/FNNDSC/cookiecutter-chrisapp/wiki/Developer-Guide#why-do-i-get-emails-about-run-failed-ci[get emails titled "Run Failed: CI"].
