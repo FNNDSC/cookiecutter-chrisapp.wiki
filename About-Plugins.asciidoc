@@ -53,6 +53,24 @@ app [OPTIONS...] /inputdir /outputdir
 app [OPTIONS...] /outputdir
 ----
 
+=== Arguments
+
+Optional flags either come in the form of `--flag` for boolean values, or `--flag value` for string data type.
+
+Options may not be repeated. For python `argparse`-based or `ChrisApp`-based ChRIS plugins, https://docs.python.org/3/library/argparse.html#nargs[`nargs`] may not be used.
+
+These paradigms are unsupported:
+
+- `-vvv` or `-v -v -v`
+- `--option 1 --option 2 --option 3`
+
+Consider alternate approaches like
+
+- `-v 3`
+- `--option 1,2,3` (which can be parsed using `options.option.split(',')`
+
+=== JSON Description
+
 Plugins are described to the backend by a JSON schema.
 
 [source,json]
