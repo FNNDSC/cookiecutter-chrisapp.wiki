@@ -65,7 +65,7 @@ docker run --rm --privileged aptman/qus -- -r
 = Obstacles
 
 Only x86_64 builds work as-expected.
-Non-x86_64 builds are possible via platform https://github.com/multiarch/qemu-user-static[emulation], which is rather slow but pretty reliable.
+Non-x86_64 builds are possible via platform https://github.com/multiarch/qemu-user-static[emulation], which is rather slow (~1/6–1/12 times native performance) but pretty reliable.
 Unfortunately, there are more problems which make builds even slower or unsuccessful, usually both.
 
 == GPU
