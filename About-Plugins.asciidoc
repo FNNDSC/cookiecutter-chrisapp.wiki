@@ -133,5 +133,5 @@ https://github.com/fnndsc/chrisapp[`ChrisApp` superclass].
 [TIP]
 ====
 Ready to get started?
-Head over to our link:quickstart.adoc[quickstart guide for Python ChRIS apps].
+Head over to our link:https://github.com/FNNDSC/cookiecutter-chrisapp/wiki/Quickstart[quickstart guide for Python ChRIS apps].
 ====
