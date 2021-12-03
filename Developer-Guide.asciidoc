@@ -22,10 +22,10 @@ TIP: Large scripts can be organized into new, separate files which define functi
 |`myproject/myproject.py`
 |Main source code for your app, the entrypoint.
 
-|`myproject/__init__.py`
+|`$$myproject/__init__.py$$`
 |Python module boilerplate (don't worry about it).
 
-|`myproject/__main__.py`
+|`$$myproject/__main__.py$$`
 |Python script boilerplate (don't worry about it).
 
 |`Dockerfile`
