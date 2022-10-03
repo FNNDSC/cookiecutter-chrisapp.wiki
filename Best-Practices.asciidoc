@@ -1,5 +1,9 @@
 :toc:
 
+== Container Best Practices
+
+https://docs.okd.io/latest/openshift_images/create-images.html
+
 == Versioning
 
 https://github.com/FNNDSC/cookiecutter-chrisapp/wiki/CookieCutter-Questions#what-is-app_version[What is an app version?]
